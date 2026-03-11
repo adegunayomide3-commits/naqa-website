@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>$NAQA — Queen of the Desert</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #D4A017;
+    --gold-light: #F0C040;
+    --gold-dim: #8A6400;
+    --dark: #0A0A0A;
+    --dark2: #111111;
+    --dark3: #1A1A1A;
+    --dark4: #222222;
+    --text: #E8E0D0;
+    --text-dim: #8A8070;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(212,160,23,0.12) 0%, transparent 70%);
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-arabic {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--gold-dim);
+    margin-bottom: 60px;
+    direction: rtl;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-tags {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+  .tag {
+    border: 1px solid rgba(212,160,23,0.3);
+    color: var(--gold);
+    padding: 8px 20px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .scroll-line {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .scroll-line span {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .scroll-line::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  section {
+    padding: 100px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 48px;
+    line-height: 1.1;
+  }
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 48px;
+  }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .intro-text p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+  }
+  .intro-text p strong { color: var(--text); font-weight: 500; }
+  .intro-quote {
+    border-left: 2px solid var(--gold);
+    padding: 24px 32px;
+    background: var(--dark3);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.6;
+  }
+  .vision-section {
+    background: var(--dark2);
+    max-width: 100%;
+    padding: 100px 0;
+  }
+  .vision-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+  .mission-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+  }
+  .mission-item {
+    background: var(--dark3);
+    padding: 36px;
+    border-top: 1px solid rgba(212,160,23,0.15);
+    transition: background 0.3s;
+  }
+  .mission-item:hover { background: var(--dark4); }
+  .mission-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: rgba(212,160,23,0.15);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .mission-item p { color: var(--text-dim); line-height: 1.7; font-size: 0.95rem; }
+  .token-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 48px;
+  }
+  .token-stat {
+    background: var(--dark3);
+    padding: 32px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .token-stat:hover { border-color: var(--gold); }
+  .token-stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+  .token-stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  .dist-table { width: 100%; border-collapse: collapse; }
+  .dist-table th {
+    text-align: left;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(212,160,23,0.2);
+  }
+  .dist-table td {
+    padding: 16px 20px;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .dist-table tr:hover td { background: var(--dark3); color: var(--text); }
+  .dist-table td:first-child { color: var(--text); font-weight: 500; }
+  .dist-table td:nth-child(2) { color: var(--gold); font-weight: 500; }
+  .fair-launch-banner {
+    background: linear-gradient(135deg, rgba(212,160,23,0.1), rgba(212,160,23,0.05));
+    border: 1px solid rgba(212,160,23,0.3);
+    padding: 24px 32px;
+    text-align: center;
+    margin-top: 32px;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .solana-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+  .sol-card {
+    background: var(--dark3);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .sol-card:hover { background: var(--dark4); }
+  .sol-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.4s;
+  }
+  .sol-card:hover::before { height: 100%; }
+  .sol-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold-light); margin-bottom: 12px; }
+  .sol-card p { color: var(--text-dim); line-height: 1.7; font-size: 0.9rem; }
+  .roadmap-section { background: var(--dark2); max-width: 100%; padding: 100px 0; }
+  .roadmap-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+  .roadmap-track { position: relative; margin-top: 60px; }
+  .roadmap-track::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(212,160,23,0.1));
+  }
+  .roadmap-phase {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s;
+  }
+  .roadmap-phase.visible { opacity: 1; transform: translateX(0); }
+  .phase-dot {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 50%;
+    background: var(--dark);
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  .phase-content { background: var(--dark3); padding: 32px; flex: 1; border-top: 2px solid var(--gold); }
+  .phase-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold-light); margin-bottom: 20px; }
+  .phase-items { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .phase-items li { color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; padding-left: 20px; position: relative; }
+  .phase-items li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+  .brand-block { background: var(--dark3); padding: 60px; border-left: 3px solid var(--gold); }
+  .brand-block p { font-size: 1.15rem; line-height: 1.9; color: var(--text-dim); }
+  .disclaimer-block { background: var(--dark2); border: 1px solid rgba(212,160,23,0.15); padding: 40px; }
+  .disclaimer-block p { font-size: 0.85rem; line-height: 1.8; color: var(--text-dim); }
+  footer { background: var(--dark2); border-top: 1px solid rgba(212,160,23,0.15); padding: 60px 48px; text-align: center; }
+  .footer-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); margin-bottom: 8px; }
+  .footer-sub { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 4px; }
+  .footer-arabic { font-size: 1.1rem; color: var(--gold-dim); direction: rtl; margin-top: 12px; }
+  .footer-copy { margin-top: 40px; font-size: 0.7rem; color: rgba(138,128,112,0.5); letter-spacing: 0.1em; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scrollPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .intro-grid { grid-template-columns: 1fr; gap: 32px; }
+    .token-grid { grid-template-columns: 1fr 1fr; }
+    .mission-grid { grid-template-columns: 1fr; }
+    .solana-grid { grid-template-columns: 1fr; }
+    .brand-block { padding: 32px; }
+    footer { padding: 48px 24px; }
+    .vision-inner, .roadmap-inner { padding: 0 24px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">$NAQA</div>
+  <ul class="nav-links">
+    <li><a href="#intro">About</a></li>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#tokenomics">Tokenomics</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#disclaimer">Disclaimer</a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <p class="hero-eyebrow">Whitepaper v2.0 — 2026</p>
+  <h1 class="hero-title">$NAQA</h1>
+  <p class="hero-subtitle">Queen of the Desert</p>
+  <p class="hero-arabic">ملكة الصحراء</p>
+  <div class="hero-tags">
+    <span class="tag">Solana</span>
+    <span class="tag">Fair Launch</span>
+    <span class="tag">0% Tax</span>
+    <span class="tag">Arab Culture</span>
+    <span class="tag">Meme Coin</span>
+  </div>
+  <div class="scroll-line"><span>Scroll</span></div>
+</div>
+<section id="intro">
+  <p class="section-label">01 — Introduction</p>
+  <h2 class="section-title">From the Desert<br/>to the Blockchain Era</h2>
+  <div class="divider"></div>
+  <div class="intro-grid">
+    <div class="intro-text">
+      <p>The camel is one of the most iconic symbols of the Arab world. Across centuries, she carried trade, memory, and civilization through the harshest deserts — earning her legendary title: <strong>Queen of the Desert.</strong></p>
+      <p>Today, NAQA carries that symbolism into Web3 as a culture-led meme coin on Solana, with a distinctive visual identity and a voice shaped by its community.</p>
+    </div>
+    <div class="intro-quote">"She does not need exaggeration. One sideways glance with those lashes is enough to own the room. That is NAQA."</div>
+  </div>
+</section>
+<div class="vision-section" id="vision">
+  <div class="vision-inner">
+    <p class="section-label">02 — Vision & Mission</p>
+    <h2 class="section-title">Built to Last,<br/>Not Just to Trend</h2>
+    <div class="divider"></div>
+    <p style="color:var(--text-dim); font-size:1rem; line-height:1.8; max-width:600px;">To establish NAQA as a globally recognisable meme identity rooted in Arab culture, built on Solana, and strengthened by community.</p>
+    <div class="mission-grid">
+      <div class="mission-item"><div class="mission-num">01</div><p>Build a borderless global Web3 community with no limits, no gates, no borders.</p></div>
+      <div class="mission-item"><div class="mission-num">02</div><p>Make crypto easier to understand and more engaging for everyone, everywhere.</p></div>
+      <div class="mission-item"><div class="mission-num">03</div><p>Create a cultural bridge through visual storytelling rooted in Arab identity and humor.</p></div>
+      <div class="mission-item"><div class="mission-num">04</div><p>Position NAQA as a long-term digital brand — not a wave, a landmark.</p></div>
+    </div>
+  </div>
+</div>
+<section id="tokenomics">
+  <p class="section-label">03 — Tokenomics</p>
+  <h2 class="section-title">The Numbers</h2>
+  <div class="divider"></div>
+  <div class="token-grid">
+    <div class="token-stat"><div class="token-stat-label">Token Name</div><div class="token-stat-value">NAQA</div></div>
+    <div class="token-stat"><div class="token-stat-label">Ticker</div><div class="token-stat-value">$NAQA</div></div>
+    <div class="token-stat"><div class="token-stat-label">Blockchain</div><div class="token-stat-value">Solana</div></div>
+    <div class="token-stat"><div class="token-stat-label">Total Supply</div><div class="token-stat-value">1,000,000,000</div></div>
+    <div class="token-stat"><div class="token-stat-label">Launch Type</div><div class="token-stat-value">Fair Launch</div></div>
+    <div class="token-stat"><div class="token-stat-label">Tax</div><div class="token-stat-value">0% / 0%</div></div>
+  </div>
+  <table class="dist-table">
+    <thead><tr><th>Allocation</th><th>%</th><th>Amount</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Liquidity Pool</td><td>80%</td><td>800,000,000</td><td>Fair launch liquidity</td></tr>
+      <tr><td>Team</td><td>10%</td><td>100,000,000</td><td>Locked for 6 months</td></tr>
+      <tr><td>Marketing</td><td>3%</td><td>30,000,000</td><td>Growth and campaigns</td></tr>
+      <tr><td>Reserve</td><td>2%</td><td>20,000,000</td><td>Future listings</td></tr>
+      <tr><td>Burn</td><td>5%</td><td>50,000,000</td><td>Periodic burn</td></tr>
+    </tbody>
+  </table>
+  <div class="fair-launch-banner">No Presale · No VC · No Tax · Fair Launch Only</div>
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--text); margin:60px 0 32px;">Why Solana?</h3>
+  <div class="solana-grid">
+    <div class="sol-card"><h3>High Speed</h3><p>Fast execution and near-instant settlement — built for the speed of culture.</p></div>
+    <div class="sol-card"><h3>Low Fees</h3><p>Very low transaction costs for users. No friction, just movement.</p></div>
+    <div class="sol-card"><h3>Meme Ecosystem</h3><p>Strong relevance for community-led launches. This is where memes live.</p></div>
+    <div class="sol-card"><h3>Active Liquidity</h3><p>Access to active venues and trading infrastructure that actually works.</p></div>
+  </div>
+</section>
+<div class="roadmap-section" id="roadmap">
+  <div class="roadmap-inner">
+    <p class="section-label">05 — Roadmap</p>
+    <h2 class="section-title">The Journey</h2>
+    <div class="divider"></div>
+    <div class="roadmap-track">
+      <div class="roadmap-phase">
+        <div class="phase-dot">1</div>
+        <div class="phase-content"><div class="phase-name">Genesis 🌅</div><ul class="phase-items"><li>Launch official channels</li><li>Reveal visual identity</li><li>Start meme-first content</li></ul></div>
+      </div>
+      <div class="roadmap-phase">
+        <div class="phase-dot">2</div>
+        <div class="phase-content"><div class="phase-name">Ignition 🔥</div><ul class="phase-items"><li>Fair launch goes live</li><li>Activate marketing</li><li>Expand touchpoints</li></ul></div>
+      </div>
+      <div class="roadmap-phase">
+        <div class="phase-dot">3</div>
+        <div class="phase-content"><div class="phase-name">Expansion 🌍</div><ul class="phase-items"><li>Grow holder base naturally</li><li>Develop partnerships</li><li>Run NAQA meme campaigns</li></ul></div>
+      </div>
+      <div class="roadmap-phase">
+        <div class="phase-dot">4</div>
+        <div class="phase-content"><div class="phase-name">Domination 👑</div><ul class="phase-items"><li>Pursue major listings</li><li>Launch official products</li><li>Strengthen global visibility</li></ul></div>
+      </div>
+    </div>
+    <div style="background:var(--dark3); padding:32px; margin-top:8px; border-top:1px solid rgba(212,160,23,0.2);">
+      <p style="font-size:0.8rem; color:var(--text-dim); line-height:1.9;">Phases are directional — not tied to fixed member counts. Execution adapts to market timing, ecosystem opportunities, and community momentum. Every stage is designed to strengthen identity, liquidity, and long-term visibility.</p>
+    </div>
+  </div>
+</div>
+<section id="brand">
+  <p class="section-label">06 — Brand Positioning</p>
+  <h2 class="section-title">Built to Grow,<br/>Not Disappear</h2>
+  <div class="divider"></div>
+  <div class="brand-block"><p>NAQA is designed as a culture-led meme brand with a clear visual identity and long-term positioning. It is built to grow with the community rather than disappear as a short-lived trend. She didn't come this far to stop here.</p></div>
+</section>
+<section id="disclaimer">
+  <p class="section-label">07 — Disclaimer</p>
+  <h2 class="section-title">A Note</h2>
+  <div class="divider"></div>
+  <div class="disclaimer-block"><p>NAQA is a meme coin created for entertainment and community purposes. It does not represent financial advice and does not guarantee any return. Digital assets are volatile, and users should always do their own research before making any decisions.</p></div>
+</section>
+<footer>
+  <div class="footer-title">$NAQA</div>
+  <p class="footer-sub">Queen of the Desert — First Arab Female Meme Coin</p>
+  <p class="footer-arabic">عملة ميم عربية أنثوية بهوية طويلة الأمد</p>
+  <p class="footer-copy">Whitepaper v2.0 · 2026 · Built on Solana</p>
+</footer>
+<script>
+  const phases = document.querySelectorAll('.roadmap-phase');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 150);
+      }
+    });
+  }, { threshold: 0.1 });
+  phases.forEach(p => observer.observe(p));
+</script>
+</body>
+</html>
